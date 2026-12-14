@@ -62,6 +62,8 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 td.n{white-space:nowrap}
 .x{background:transparent;border:1px solid var(--line);color:var(--muted);padding:4px 10px;min-height:32px;font-size:13px}
 h3{font-family:var(--f-display);font-size:18px;margin:16px 0 6px}
+.vbox{width:100%;text-align:left;border-top:1px solid var(--line);margin-top:12px}
+.vbox .okmark{display:block;text-align:center;margin-top:14px}
 </style>
 </head>
 <body>
@@ -242,8 +244,14 @@ function buildComprobante(r){
   doc.setFont("helvetica","normal"); doc.setFontSize(8.5); doc.text("Firma del trabajador", M+bw/2, y+37, {align:"center"});
   doc.setFont("helvetica","bold"); doc.setFontSize(9); doc.setTextColor(...C.brand); doc.text("VALIDACIÓN PREVENCIÓN DE RIESGOS", x2+4, y+7);
   doc.setFont("helvetica","normal"); doc.setFontSize(8.5); doc.setTextColor(...C.mute);
-  doc.text("Nombre:", x2+4, y+15); doc.line(x2+18, y+15.5, x2+bw-4, y+15.5);
-  doc.text("Fecha:", x2+4, y+23); doc.line(x2+18, y+23.5, x2+bw-4, y+23.5);
+  if (r.val){
+    doc.setFont("helvetica","bold"); doc.setTextColor(...C.ink); doc.text(doc.splitTextToSize(r.val.nombre, bw-8)[0], x2+4, y+12);
+    doc.setFont("helvetica","normal"); doc.setTextColor(...C.mute); doc.text(doc.splitTextToSize(r.val.cargo, bw-8)[0], x2+4, y+16); doc.text("Fecha: " + fDate(r.val.fecha), x2+4, y+20);
+    try { doc.addImage(r.val.firma, "JPEG", x2+(bw-36)/2, y+20, 36, 12); } catch (e) {}
+  } else {
+    doc.text("Nombre:", x2+4, y+15); doc.line(x2+18, y+15.5, x2+bw-4, y+15.5);
+    doc.text("Fecha:", x2+4, y+23); doc.line(x2+18, y+23.5, x2+bw-4, y+23.5);
+  }
   doc.line(x2+6, y+32, x2+bw-6, y+32); doc.text("Firma", x2+bw/2, y+37, {align:"center"});
   foot(doc, "Plan Local de Emergencias · Registro de difusión · Documento generado por el participante");
   return doc;
@@ -272,11 +280,31 @@ $("form").addEventListener("submit", e => {
   d.innerHTML = `<div class="okmark">ASISTENCIA REGISTRADA</div>
     <dl class="meta"><dt>Nombre</dt><dd>${esc(r.nombre)}</dd><dt>RUT</dt><dd>${esc(r.rut)}</dd><dt>Cargo</dt><dd>${esc(r.cargo)}</dd><dt>Fecha</dt><dd>${esc(fDate(fecha))}</dd></dl>
     <div class="code-box"><span>Código de asistencia</span><strong>${esc(r.codigo)}</strong></div>
+    <div class="vbox" id="vBox">
+      <h3>Validación Prevención de Riesgos</h3>
+      <p class="note">El asesor de Prevención de Riesgos valida esta asistencia con su firma.</p>
+      <div class="grid"><label class="f">Nombre del validador<input type="text" id="pNombre"></label><label class="f">Cargo del validador<input type="text" id="pCargo"></label></div>
+      <div class="sig"><canvas id="sigP"></canvas><div class="ph">Firma Prevención de Riesgos</div></div>
+      <div class="row"><button class="ghost sm" type="button" id="clrP">Borrar firma</button></div>
+      <p class="err" id="pErr"></p>
+      <button class="primary" type="button" id="btnVal">Validar con firma</button>
+    </div>
     <button class="primary" id="btnPdf" type="button" style="margin-top:10px">Descargar comprobante (PDF)</button>
     <p class="msg" id="pdfMsg" aria-live="polite"></p>
     <p class="note">Entrega el código o el PDF a Prevención de Riesgos para validar tu asistencia.</p>
     <button class="ghost" id="btnNew" type="button">Registrar a otra persona</button>`;
   $("stepForm").hidden = true; d.hidden = false; window.scrollTo({top:0});
+  const sigP = pad($("sigP")), pv = store.get("stnRD_validador", {});
+  $("pNombre").value = pv.nombre || ""; $("pCargo").value = pv.cargo || "Asesor en Prevención de Riesgos STN";
+  $("clrP").addEventListener("click", () => sigP.clear());
+  $("btnVal").addEventListener("click", () => {
+    const pn = $("pNombre").value.trim(), pc = $("pCargo").value.trim();
+    if (!pn || !pc){ $("pErr").textContent = "Completa nombre y cargo del validador."; return; }
+    if (sigP.empty){ $("pErr").textContent = "Falta la firma de Prevención de Riesgos."; return; }
+    lastRec.val = {nombre:pn, cargo:pc, firma:sigP.image(), fecha:new Date()};
+    store.set("stnRD_validador", {nombre:pn, cargo:pc});
+    $("vBox").innerHTML = `<div class="okmark">VALIDADO POR PREVENCIÓN DE RIESGOS</div><p class="note" style="text-align:center">${esc(pn)} · ${esc(pc)} · ${esc(fDate(lastRec.val.fecha))}<br>El comprobante PDF incluye la firma de validación.</p>`;
+  });
   $("btnPdf").addEventListener("click", () => {
     if (!window.jspdf){ $("pdfMsg").textContent = "No se pudo preparar el PDF. Muestra esta pantalla a Prevención de Riesgos."; return; }
     try { download(buildComprobante(lastRec), `Registro_Difusion_${safeName(lastRec.nombre)||"participante"}_${cleanRut(lastRec.rut)}.pdf`); $("pdfMsg").textContent = "PDF descargado. Revisa tus descargas."; }
