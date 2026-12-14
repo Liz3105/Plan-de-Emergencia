@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Asistencia difusión Plan Local de Emergencias STN</title>
+<style>
+  :root { --navy:#1F3B4D; --blue:#2F86B8; --gray:#6B7280; --lgray:#F1F6F9; --bord:#CFDDE6; --red:#A8322D; --lred:#F7ECEB; --green:#3F7A57; --lgreen:#EDF4EF; --amber:#B7791F; --lamber:#FAF4E6; --lblue:#E4F0F7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; color: var(--navy); background: var(--lgray); font-size: 16px; line-height: 1.4; }
+  header { background:#fff; border-bottom: 3px solid var(--blue); padding: 12px 16px; display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:5; }
+  .logo { font-weight:bold; color: var(--blue); font-size: 22px; border-right: 1px solid var(--bord); padding-right: 10px; }
+  .logo small { display:block; font-size: 10px; color: var(--gray); font-weight: normal; }
+  .ttl { font-size: 13px; font-weight: bold; }
+  .ttl span { display:block; font-weight: normal; color: var(--gray); font-size: 12px; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; }
+  .card { background:#fff; border:1px solid var(--bord); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 16px 0 8px; color: var(--blue); }
+  label { display:block; font-weight:bold; font-size: 14px; margin: 12px 0 4px; }
+  input[type=text], input[type=date], input[type=time], select, textarea { width:100%; padding: 11px 12px; font-size: 16px; border:1px solid var(--bord); border-radius: 8px; background:#fff; color: var(--navy); font-family: inherit; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); border-color: transparent; }
+  .two { display:flex; gap: 10px; } .two > div { flex: 1; }
+  .err { color: var(--red); font-size: 13px; margin-top: 4px; display:none; }
+  .chk { display:flex; gap:10px; align-items:flex-start; background: var(--lgray); padding: 12px; border-radius: 8px; margin-top: 12px; font-size: 15px; font-weight: normal; }
+  .chk input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--blue); }
+  button { width:100%; padding: 14px; font-size: 16px; font-weight: bold; border: none; border-radius: 8px; background: var(--navy); color:#fff; margin-top: 14px; cursor:pointer; }
+  button.blue { background: var(--blue); }
+  button.sec { background:#fff; color: var(--navy); border: 1px solid var(--navy); }
+  button.ok { background: var(--green); }
+  button:disabled { opacity: .4; }
+  .count { display:flex; align-items:center; justify-content:space-between; background: var(--lblue); border-radius: 10px; padding: 12px 16px; }
+  .count b { font-size: 34px; color: var(--blue); }
+  .att { display:flex; align-items:center; gap: 10px; border-bottom: 1px solid var(--bord); padding: 10px 0; }
+  .att .n { width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 13px; font-weight: bold; display:flex; align-items:center; justify-content:center; flex:none; }
+  .att .d { flex: 1; font-size: 14px; } .att .d b { display:block; font-size: 15px; }
+  .att img { height: 34px; border: 1px solid var(--bord); border-radius: 4px; background:#fff; }
+  .att .x { width: auto; margin: 0; padding: 6px 10px; font-size: 13px; background: #fff; color: var(--red); border: 1px solid var(--red); }
+  .note { background: var(--lamber); border-left: 4px solid var(--amber); padding: 10px 12px; border-radius: 6px; font-size: 14px; margin-top: 12px; }
+  .info { font-size: 14px; color: var(--gray); }
+  canvas.sig { width:100%; height: 180px; border: 2px dashed var(--bord); border-radius: 8px; background:#fff; touch-action: none; display:block; }
+  table.sum { width:100%; border-collapse: collapse; font-size: 14px; }
+  table.sum td { padding: 6px 4px; border-bottom: 1px solid var(--bord); vertical-align: top; }
+  table.sum td:first-child { color: var(--gray); width: 38%; }
+  .done { text-align:center; padding: 18px; border-radius: 10px; background: var(--lgreen); color: var(--green); }
+  .done .n { font-size: 30px; font-weight: bold; }
+  .hide { display:none !important; }
+  footer { text-align:center; font-size: 11px; color: var(--gray); padding: 10px 16px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">STN<small>grupo saesa</small></div>
+  <div class="ttl">Registro de asistencia · Plan Local de Emergencias<span>DCH-E&amp;S-PGE Rev. 05 · Contrato N° 4600031163 STN S.A.</span></div>
+</header>
+<main>
+  <!-- A. Datos de la difusión -->
+  <section id="sA" class="card">
+    <h1>Datos de la difusión</h1>
+    <p class="info">Los completa el relator o el Supervisor antes de que los trabajadores se registren.</p>
+    <label for="relator">Relator</label><input type="text" id="relator">
+    <div class="two"><div><label for="fecha">Fecha</label><input type="date" id="fecha"></div><div><label for="hIni">Hora inicio</label><input type="time" id="hIni"></div></div>
+    <label for="lugar">Lugar</label>
+    <select id="lugar"><option>Sala de Capacitación STN</option><option>Terreno</option><option>Otro</option></select>
+    <label for="materias">Materias tratadas</label>
+    <textarea id="materias" rows="3">Difusión del Plan Local de Emergencias DCH-E&amp;S-PGE Rev. 05 (Contrato N° 4600031163 STN S.A.): roles y responsabilidades ante emergencias, Protocolo de Emergencias DCH, comunicaciones, evacuación y Lugar de Encuentro Escolta (LEE).</textarea>
+    <button id="bA" disabled>Iniciar registro de asistencia</button>
+    <p class="note">Esta página <b>no envía ni guarda datos en internet</b>. La lista queda solo en este celular hasta generar el acta en PDF.</p>
+  </section>
+
+  <!-- B. Lista -->
+  <section id="sB" class="card hide">
+    <div class="count"><div><div style="font-weight:bold">Asistentes registrados</div><div class="info" id="bInfo"></div></div><b id="cnt">0</b></div>
+    <button class="blue" id="bAdd">＋ Registrar mi asistencia</button>
+    <div id="list"></div>
+    <button id="bClose" disabled>Cerrar lista y validar (Prevención de Riesgos)</button>
+    <button class="sec" id="bEditA">Editar datos de la difusión</button>
+  </section>
+
+  <!-- C. Registro de un asistente -->
+  <section id="sC" class="card hide">
+    <h1>Registrar asistencia</h1>
+    <label for="nombre">Nombre completo</label><input type="text" id="nombre" autocomplete="off">
+    <label for="rut">RUT</label><input type="text" id="rut" placeholder="12.345.678-9" autocomplete="off">
+    <div class="err" id="rutErr">RUT no válido. Revise número y dígito verificador.</div>
+    <div class="err" id="rutDup">Este RUT ya está registrado en la lista.</div>
+    <label for="cargo">Cargo</label>
+    <select id="cargo"><option value="">Seleccione…</option><option>Supervisor</option><option>Técnico liniero</option><option>Técnico eléctrico</option><option>Ayudante</option><option>Operador de equipos</option><option>Conductor</option><option>Administrativo</option><option>Otro</option></select>
+    <input type="text" id="cargoOtro" class="hide" placeholder="Indique cargo" style="margin-top:8px">
+    <label for="empresa">Empresa</label><input type="text" id="empresa" value="STN">
+    <label class="chk"><input type="checkbox" id="decl"> <span>Declaro haber asistido a la difusión del Plan Local de Emergencias DCH-E&amp;S-PGE y conocer mi rol y las acciones a seguir ante una emergencia.</span></label>
+    <h2>Firma</h2>
+    <canvas class="sig" id="cW"></canvas>
+    <button class="sec" id="clrW" style="margin-top:8px">Borrar firma</button>
+    <button class="blue" id="bSave" disabled>Guardar mi asistencia</button>
+    <button class="sec" id="bCancel">Cancelar</button>
+  </section>
+
+  <!-- D. Supervisor -->
+  <section id="sD" class="card hide">
+    <h1>Validación Prevención de Riesgos</h1>
+    <table class="sum" id="sum"></table>
+    <label for="hFin">Hora término</label><input type="time" id="hFin">
+    <label for="supNombre">Nombre del Asesor / Experto en Prevención de Riesgos</label><input type="text" id="supNombre">
+    <label for="supRut">RUT</label><input type="text" id="supRut">
+    <div class="err" id="supRutErr">RUT no válido.</div><label for="supCargo">Cargo</label><select id="supCargo"><option>Asesor en Prevención de Riesgos STN</option><option>Jefe SSO STN</option><option>Experto en Prevención de Riesgos</option></select>
+    <label class="chk"><input type="checkbox" id="supChk"> <span id="supTxt"></span></label>
+    <label for="supObs">Observaciones (opcional)</label><textarea id="supObs" rows="2"></textarea>
+    <h2>Firma Prevención de Riesgos</h2>
+    <canvas class="sig" id="cS"></canvas>
+    <button class="sec" id="clrS" style="margin-top:8px">Borrar firma</button>
+    <button class="ok" id="bVal" disabled>Validar y firmar asistencia</button>
+    <button class="sec" id="bBack">Volver a la lista</button>
+  </section>
+
+  <!-- E. Acta -->
+  <section id="sE" class="card hide">
+    <div class="done"><div class="n">ASISTENCIA VALIDADA</div><div id="doneT"></div></div>
+    <p class="info" style="text-align:center">Código de verificación: <b id="code"></b></p>
+    <button id="bDl">Descargar acta PDF</button>
+    <button class="sec" id="bSh">Compartir acta (correo / WhatsApp)</button>
+    <p class="note">Archive el acta en la carpeta SSO del contrato y entregue una copia a la administración del contrato.</p>
+    <button class="sec" id="bNew">Nueva difusión</button>
+  </section>
+</main>
+<footer>STN · Codelco División Chuquicamata · Uso interno</footer>
+
+<script>
+'use strict';
+const PTS = { code: 'DCH-E&S-PGE Rev. 05', title: 'Plan Local de Emergencias - Contrato N° 4600031163 STN S.A.' };
+const LS = 'asistencia_plan_emergencia';
+const $ = id => document.getElementById(id);
+let ST = { info: null, list: [], sup: null };
+
+function save() { try { localStorage.setItem(LS, JSON.stringify(ST)); } catch (e) { } }
+function load() { try { const v = JSON.parse(localStorage.getItem(LS)); if (v && v.info) ST = v; } catch (e) { } }
+async function sha(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+const p2 = n => String(n).padStart(2, '0');
+function hhmm(d = new Date()) { return `${p2(d.getHours())}:${p2(d.getMinutes())}`; }
+function today() { const d = new Date(); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`; }
+function dmy(iso) { const [y, m, d] = iso.split('-'); return `${d}-${m}-${y}`; }
+function esc(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }
+function cleanRut(r) { return r.replace(/[^0-9kK]/g, '').toUpperCase(); }
+function rutOk(r) { r = cleanRut(r); if (r.length < 2) return false; const b = r.slice(0, -1), dv = r.slice(-1); let s = 0, m = 2; for (let i = b.length - 1; i >= 0; i--) { s += +b[i] * m; m = m === 7 ? 2 : m + 1; } const e = 11 - (s % 11); return (e === 11 ? '0' : e === 10 ? 'K' : String(e)) === dv; }
+function fmtRut(r) { r = cleanRut(r); if (r.length < 2) return r; return r.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '-' + r.slice(-1); }
+function show(id) { ['sA', 'sB', 'sC', 'sD', 'sE'].forEach(s => $(s).classList.toggle('hide', s !== id)); window.scrollTo(0, 0); if (id === 'sC') sizeCanvas($('cW')); if (id === 'sD') sizeCanvas($('cS')); }
+
+// ---------- A ----------
+function checkA() { $('bA').disabled = !($('relator').value.trim().length > 3 && $('fecha').value && $('hIni').value && $('materias').value.trim()); }
+['relator', 'fecha', 'hIni', 'materias'].forEach(id => $(id).addEventListener('input', checkA));
+$('bA').onclick = () => { ST.info = { relator: $('relator').value.trim(), fecha: $('fecha').value, hIni: $('hIni').value, lugar: $('lugar').value, materias: $('materias').value.trim() }; save(); renderList(); show('sB'); };
+$('bEditA').onclick = () => show('sA');
+
+// ---------- B ----------
+function renderList() {
+  $('cnt').textContent = ST.list.length;
+  $('bInfo').textContent = `${dmy(ST.info.fecha)} · ${ST.info.lugar} · Relator: ${ST.info.relator}`;
+  $('list').innerHTML = ST.list.map((a, i) => `<div class="att"><div class="n">${i + 1}</div><div class="d"><b>${esc(a.nombre)}</b>${esc(a.rut)} · ${esc(a.cargo)} · ${esc(a.hora)}</div><img src="${a.sig}" alt="firma"><button class="x" data-i="${i}">Quitar</button></div>`).join('');
+  $('list').querySelectorAll('.x').forEach(b => b.onclick = () => { const i = +b.dataset.i; if (confirm(`¿Quitar a ${ST.list[i].nombre} de la lista?`)) { ST.list.splice(i, 1); save(); renderList(); } });
+  $('bClose').disabled = ST.list.length === 0;
+}
+$('bAdd').onclick = () => { ['nombre', 'rut', 'cargoOtro'].forEach(id => $(id).value = ''); $('cargo').value = ''; $('empresa').value = 'STN'; $('decl').checked = false; $('cargoOtro').classList.add('hide'); checkC(); show('sC'); };
+$('bClose').onclick = () => { fillSummary(); show('sD'); };
+
+// ---------- C ----------
+function cargo() { return $('cargo').value === 'Otro' ? $('cargoOtro').value.trim() : $('cargo').value; }
+function dup() { const r = cleanRut($('rut').value); return ST.list.some(a => cleanRut(a.rut) === r); }
+function checkC() { const r = $('rut').value, ok = rutOk(r); $('rutErr').style.display = r && !ok ? 'block' : 'none'; const d = ok && dup(); $('rutDup').style.display = d ? 'block' : 'none'; $('bSave').disabled = !($('nombre').value.trim().length > 4 && ok && !d && cargo() && $('empresa').value.trim() && $('decl').checked && +$('cW').dataset.ink >= 80); }
+['nombre', 'rut', 'cargoOtro', 'empresa'].forEach(id => $(id).addEventListener('input', checkC));
+['cargo', 'decl'].forEach(id => $(id).addEventListener('change', () => { $('cargoOtro').classList.toggle('hide', $('cargo').value !== 'Otro'); checkC(); }));
+$('rut').addEventListener('blur', () => { if (rutOk($('rut').value)) $('rut').value = fmtRut($('rut').value); });
+$('cW').addEventListener('ink', checkC);
+$('bSave').onclick = () => { ST.list.push({ nombre: $('nombre').value.trim(), rut: fmtRut($('rut').value), cargo: cargo(), empresa: $('empresa').value.trim(), hora: hhmm(), sig: sigData($('cW')) }); save(); renderList(); show('sB'); };
+$('bCancel').onclick = () => show('sB');
+
+// ---------- firmas ----------
+function sizeCanvas(c) { const r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1; if (!r.width) return; c.width = r.width * d; c.height = r.height * d; const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.fillStyle = '#fff'; x.fillRect(0, 0, r.width, r.height); x.lineWidth = 2.6; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#1F3B4D'; c.dataset.ink = '0'; c.dispatchEvent(new Event('ink')); }
+function pad(c) {
+  let draw = false, last = null;
+  const pos = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  c.addEventListener('pointerdown', e => { draw = true; last = pos(e); c.setPointerCapture(e.pointerId); e.preventDefault(); });
+  c.addEventListener('pointermove', e => { if (!draw) return; const p = pos(e), x = c.getContext('2d'); x.beginPath(); x.moveTo(last[0], last[1]); x.lineTo(p[0], p[1]); x.stroke(); c.dataset.ink = String(+c.dataset.ink + Math.hypot(p[0] - last[0], p[1] - last[1])); last = p; c.dispatchEvent(new Event('ink')); e.preventDefault(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => c.addEventListener(t, () => draw = false));
+}
+// firma reducida (JPEG liviano) para la lista y el PDF
+function sigData(c, w = 360) { const h = Math.round(w * c.height / c.width), t = document.createElement('canvas'); t.width = w; t.height = h; const x = t.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(c, 0, 0, w, h); return t.toDataURL('image/jpeg', 0.8); }
+pad($('cW')); pad($('cS'));
+$('clrW').onclick = () => sizeCanvas($('cW')); $('clrS').onclick = () => sizeCanvas($('cS'));
+
+// ---------- D ----------
+function fillSummary() {
+  const i = ST.info, n = ST.list.length;
+  $('sum').innerHTML = [['Documento', PTS.code], ['Fecha / Lugar', `${dmy(i.fecha)} · ${i.lugar}`], ['Relator', i.relator], ['Hora inicio', i.hIni], ['Asistentes', `${n} trabajador${n === 1 ? '' : 'es'}`]].map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('') + `<tr><td>Lista</td><td>${ST.list.map((a, k) => `${k + 1}. ${esc(a.nombre)} (${esc(a.rut)})`).join('<br>')}</td></tr>`;
+  $('supTxt').textContent = `Verifiqué que las ${n} personas de la lista asistieron a la difusión y firmaron personalmente.`;
+  if (!$('hFin').value) $('hFin').value = hhmm();
+  $('supChk').checked = false; checkD();
+}
+function checkD() { const r = $('supRut').value; $('supRutErr').style.display = r && !rutOk(r) ? 'block' : 'none'; $('bVal').disabled = !($('supNombre').value.trim().length > 4 && rutOk(r) && $('hFin').value && $('supChk').checked && +$('cS').dataset.ink >= 80); }
+['supNombre', 'supRut', 'hFin'].forEach(id => $(id).addEventListener('input', checkD)); $('supChk').addEventListener('change', checkD); $('cS').addEventListener('ink', checkD);
+$('supRut').addEventListener('blur', () => { if (rutOk($('supRut').value)) $('supRut').value = fmtRut($('supRut').value); });
+$('bBack').onclick = () => show('sB');
+let PDF = null, CODE = '';
+$('bVal').onclick = async () => {
+  ST.sup = { nombre: $('supNombre').value.trim(), cargo: $('supCargo').value, rut: fmtRut($('supRut').value), obs: $('supObs').value.trim(), hFin: $('hFin').value, ts: `${dmy(today())} ${hhmm()}`, sig: sigData($('cS'), 480) };
+  save();
+  CODE = (await sha(JSON.stringify([ST.info, ST.list.map(a => [a.nombre, a.rut, a.hora, a.sig.length]), [ST.sup.nombre, ST.sup.rut, ST.sup.ts]]))).slice(0, 12).toUpperCase().replace(/(.{4})(?=.)/g, '$1-');
+  PDF = await makePdf();
+  $('doneT').textContent = `${ST.list.length} asistentes · ${dmy(ST.info.fecha)}`; $('code').textContent = CODE;
+  show('sE');
+};
+function fileName() { return `Asistencia_PlanEmergencia_${ST.info.fecha}_${ST.info.hIni.replace(':', '')}.pdf`; }
+$('bDl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(PDF); a.download = fileName(); document.body.appendChild(a); a.click(); a.remove(); };
+$('bSh').onclick = async () => { const f = new File([PDF], fileName(), { type: 'application/pdf' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: 'Acta de asistencia Plan de Emergencias' }); } catch (e) { } } else alert('Este navegador no permite compartir archivos. Use "Descargar acta PDF" y envíela por correo.'); };
+$('bNew').onclick = () => { if (confirm('¿Borrar esta difusión y comenzar una nueva? Descargue antes el acta.')) { localStorage.removeItem(LS); location.reload(); } };
+
+// ---------- PDF ----------
+const MC = document.createElement('canvas').getContext('2d');
+function tw(t, size, bold) { MC.font = `${bold ? 'bold ' : ''}${size}px Arial, Helvetica, sans-serif`; return MC.measureText(t).width; }
+function win(t) { const map = { '–': '-', '—': '-', '“': '"', '”': '"', '‘': "'", '’': "'", '•': '·', '…': '...' }; return [...String(t)].map(c => map[c] || (c.charCodeAt(0) < 256 ? c : '?')).join(''); }
+function pstr(t) { return '(' + win(t).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)') + ')'; }
+function wrap(t, size, bold, maxW) { const words = win(t).split(' '), lines = []; let cur = ''; for (const w of words) { const nt = cur ? cur + ' ' + w : w; if (tw(nt, size, bold) > maxW && cur) { lines.push(cur); cur = w; } else cur = nt; } if (cur) lines.push(cur); return lines; }
+function fit(t, size, bold, maxW) { t = win(t); if (tw(t, size, bold) <= maxW) return t; while (t.length > 1 && tw(t + '...', size, bold) > maxW) t = t.slice(0, -1); return t + '...'; }
+function rgb(h) { return [0, 2, 4].map(i => (parseInt(h.substr(i, 2), 16) / 255).toFixed(3)).join(' '); }
+function imgSize(u) { return new Promise(r => { const i = new Image(); i.onload = () => r([i.naturalWidth, i.naturalHeight]); i.src = u; }); }
+
+async function makePdf() {
+  const W = 595.28, H = 841.89, M = 40, CW = W - 2 * M, I = ST.info, S = ST.sup;
+  const images = []; // {u,w,h,name}
+  const addImg = async u => { const [w, h] = await imgSize(u); images.push({ u, w, h, name: 'Im' + (images.length + 1) }); return images[images.length - 1]; };
+  const pages = []; let ops = [], pimgs = [], y;
+  const text = (t, x, yy, size, bold, col) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb(col || '1F3B4D')} rg ${x.toFixed(2)} ${yy.toFixed(2)} Td ${pstr(t)} Tj ET`);
+  const rect = (x, yy, w, h, col) => ops.push(`${rgb(col)} rg ${x.toFixed(2)} ${yy.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`);
+  const line = (x1, y1, x2, y2, col, wd) => ops.push(`${rgb(col)} RG ${wd || 0.6} w ${x1.toFixed(2)} ${y1.toFixed(2)} m ${x2.toFixed(2)} ${y2.toFixed(2)} l S`);
+  const draw = (im, x, yy, w, h) => { const sc = Math.min(w / im.w, h / im.h), iw = im.w * sc, ih = im.h * sc; ops.push(`q ${iw.toFixed(2)} 0 0 ${ih.toFixed(2)} ${(x + (w - iw) / 2).toFixed(2)} ${(yy + (h - ih) / 2).toFixed(2)} cm /${im.name} Do Q`); if (!pimgs.includes(im)) pimgs.push(im); };
+  const header = () => { y = H - M; text('STN', M, y - 18, 20, true, '2F86B8'); text('grupo saesa', M + 46, y - 17, 8, false, '6B7280'); text('ACTA DE ASISTENCIA A DIFUSIÓN', M + 140, y - 10, 10, true); text(PTS.code + ' · Plan Local de Emergencias · Contrato N° 4600031163', M + 140, y - 23, 8, false, '6B7280'); line(M, y - 32, W - M, y - 32, '2F86B8', 1.6); y -= 46; };
+  const newPage = () => { pages.push({ ops, pimgs }); ops = []; pimgs = []; header(); };
+  const need = h => { if (y - h < M + 28) { newPage(); return true; } return false; };
+  const sec = (t, extra) => { need(26 + (extra || 0)); rect(M, y - 15, CW, 16, '1F3B4D'); text(t, M + 6, y - 10.5, 8.5, true, 'FFFFFF'); y -= 21; };
+  const kv = pairs => { for (const [k, v] of pairs) { const ls = wrap(v, 8.5, false, CW - 110); need(ls.length * 11 + 3); text(k, M + 4, y - 8.5, 8, true, '6B7280'); ls.forEach((l, i) => text(l, M + 110, y - 8.5 - i * 11, 8.5)); y -= ls.length * 11 + 3; line(M, y + 1, W - M, y + 1, 'E1E8EE'); } y -= 4; };
+
+  header();
+  rect(M, y - 34, CW, 34, 'EDF4EF');
+  text('ASISTENCIA VALIDADA POR PREVENCIÓN DE RIESGOS', M + 12, y - 15, 11, true, '3F7A57');
+  text(`${ST.list.length} asistentes · ${dmy(I.fecha)} · ${I.hIni} a ${S.hFin} h`, M + 12, y - 28, 8.5);
+  y -= 44;
+  sec('1. DATOS DE LA DIFUSIÓN');
+  kv([['Documento', PTS.title + ' (' + PTS.code + ')'], ['Fecha / Horario', `${dmy(I.fecha)} · ${I.hIni} a ${S.hFin} h`], ['Lugar', I.lugar], ['Relator', I.relator], ['Materias tratadas', I.materias]]);
+  // tabla de asistentes
+  const cols = [['N°', 22], ['Nombre', 150], ['RUT', 66], ['Cargo', 92], ['Empresa', 70], ['Hora', 32], ['Firma', CW - 432]];
+  const th = () => { rect(M, y - 14, CW, 14, 'E4F0F7'); let x = M; cols.forEach(c => { text(c[0], x + 3, y - 10, 7.5, true); x += c[1]; }); y -= 14; };
+  sec('2. ASISTENTES', 60); th();
+  const rowH = 30;
+  for (let i = 0; i < ST.list.length; i++) {
+    if (need(rowH)) th();
+    const a = ST.list[i], im = await addImg(a.sig);
+    if (i % 2) rect(M, y - rowH, CW, rowH, 'F7FAFC');
+    const vals = [String(i + 1), a.nombre, a.rut, a.cargo, a.empresa, a.hora];
+    let x = M; vals.forEach((v, k) => { const ls = k === 1 || k === 3 || k === 4 ? wrap(v, 7.5, k === 1, cols[k][1] - 6).slice(0, 2) : [fit(v, 7.5, false, cols[k][1] - 6)]; ls.forEach((l, j) => text(l, x + 3, y - (ls.length === 1 ? 17 : 12 + j * 9), 7.5, k === 1)); x += cols[k][1]; });
+    draw(im, x + 4, y - rowH + 3, cols[6][1] - 8, rowH - 6);
+    y -= rowH; line(M, y, W - M, y, 'CFDDE6');
+  }
+  y -= 8;
+  sec('3. VALIDACIÓN PREVENCIÓN DE RIESGOS', 130);
+  const vt = wrap(`Valido la asistencia de las ${ST.list.length} personas registradas en esta acta, quienes participaron en la difusión del Plan Local de Emergencias (${PTS.code}) y firmaron personalmente.`, 8.5, false, CW);
+  vt.forEach((l, i) => text(l, M, y - 9 - i * 11, 8.5)); y -= vt.length * 11 + 8;
+  const sIm = await addImg(S.sig), bw = 220, bh = 70;
+  need(bh + 50);
+  rect(M, y - bh, bw, bh, 'F1F6F9'); draw(sIm, M + 6, y - bh + 4, bw - 12, bh - 8); line(M, y - bh, M + bw, y - bh, '1F3B4D', 0.8);
+  text(S.cargo.toUpperCase(), M, y - bh - 12, 8, true, '2F86B8'); text(S.nombre, M, y - bh - 24, 9, true); text('RUT ' + S.rut, M, y - bh - 35, 8.5); text('Firmado: ' + S.ts, M, y - bh - 46, 8.5, false, '6B7280');
+  if (S.obs) { const ol = wrap('Observaciones: ' + S.obs, 8.5, false, CW - bw - 20); ol.forEach((l, i) => text(l, M + bw + 20, y - 10 - i * 11, 8.5)); }
+  y -= bh + 54;
+  pages.push({ ops, pimgs });
+  pages.forEach((p, i) => { p.ops.push(`BT /F1 7.5 Tf ${rgb('6B7280')} rg ${M} 22 Td ${pstr(`Código de verificación ${CODE} · Generado ${S.ts} · Acta generada en el dispositivo`)} Tj ET`); p.ops.push(`BT /F1 7.5 Tf ${rgb('6B7280')} rg ${(W - M - 40).toFixed(2)} 22 Td ${pstr(`Pág. ${i + 1} de ${pages.length}`)} Tj ET`); });
+
+  const objs = []; const add = s => { objs.push(s); return objs.length; };
+  const catalog = add(null), pagesObj = add(null);
+  const f1 = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  const f2 = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  images.forEach(im => { const bin = atob(im.u.split(',')[1]); im.obj = add({ dict: `<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bin.length} >>`, bin }); });
+  const kids = [];
+  pages.forEach(p => {
+    const content = p.ops.join('\n'); const c = add({ dict: `<< /Length ${content.length} >>`, bin: content });
+    const xo = p.pimgs.length ? `/XObject << ${p.pimgs.map(im => `/${im.name} ${im.obj} 0 R`).join(' ')} >>` : '';
+    kids.push(add(`<< /Type /Page /Parent ${pagesObj} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> ${xo} >> /Contents ${c} 0 R >>`));
+  });
+  objs[catalog - 1] = `<< /Type /Catalog /Pages ${pagesObj} 0 R >>`;
+  objs[pagesObj - 1] = `<< /Type /Pages /Kids [${kids.map(k => k + ' 0 R').join(' ')}] /Count ${kids.length} >>`;
+  const info = add(`<< /Title ${pstr('Acta de asistencia Plan de Emergencias - ' + dmy(I.fecha))} /Producer (STN Asistencia PTS) /Subject ${pstr('Código ' + CODE)} >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const offs = [];
+  objs.forEach((o, i) => { offs.push(out.length); out += `${i + 1} 0 obj\n` + (typeof o === 'string' ? o : `${o.dict}\nstream\n${o.bin}\nendstream`) + '\nendobj\n'; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + offs.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<< /Size ${objs.length + 1} /Root ${catalog} 0 R /Info ${info} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  const bytes = new Uint8Array(out.length); for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+  return new Blob([bytes], { type: 'application/pdf' });
+}
+
+// ---------- inicio ----------
+$('fecha').value = today(); $('hIni').value = hhmm();
+load();
+if (ST.info) {
+  ['relator', 'fecha', 'hIni', 'lugar', 'materias'].forEach(k => $(k).value = ST.info[k]);
+  if (ST.sup) { ST.sup = null; save(); }
+  renderList(); show('sB');
+} else { checkA(); show('sA'); }
+</script>
+</body>
+</html>
