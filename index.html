@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Registro de difusión · Plan Local de Emergencias STN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap">
+<style>
+:root{
+  --bg:#F4F3F8; --surface:#FFFFFF; --fg:#1C1B29; --muted:#5D5B72; --line:#DCDAE7;
+  --brand:#4B23C8; --brand-soft:#ECE7FF; --danger:#C8362F; --danger-soft:#FCE9E7;
+  --ok:#17855A; --ok-soft:#E2F4EC;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Barlow",Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.45;margin:0;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(48px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:16px}
+header .code{font-family:var(--f-display);font-weight:700;letter-spacing:.06em;color:var(--brand);font-size:14px}
+h1{font-family:var(--f-display);font-weight:800;font-size:32px;line-height:1.05;margin:4px 0 6px}
+header p{margin:0;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h2{font-family:var(--f-display);font-size:21px;margin:0 0 10px;font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}
+label.f span.h{font-weight:400;color:var(--muted);font-size:13px}
+input[type=text],input[type=date]{font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%;min-height:44px}
+input:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+input.bad{border-color:var(--danger)}
+.err{color:var(--danger);font-size:14px;min-height:1em;margin:8px 0 0}
+ul.cont{margin:0;padding-left:20px}ul.cont li{margin:4px 0}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer;margin-top:12px}
+.check input{accent-color:var(--brand);width:22px;height:22px;flex:none;margin:1px 0 0}
+.sig{position:relative;border:1.5px dashed var(--line);border-radius:8px;background:#fff;margin-top:10px}
+.sig canvas{display:block;width:100%;height:170px;touch-action:none;cursor:crosshair;border-radius:8px}
+.sig .ph{position:absolute;left:24px;right:24px;bottom:12px;border-top:1px solid #C9C6D8;padding-top:3px;text-align:center;font-size:13px;color:#8A879E;pointer-events:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+button{font:inherit;font-weight:700;border-radius:8px;border:0;padding:13px 18px;cursor:pointer;min-height:44px}
+button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.primary{background:var(--brand);color:#fff;width:100%;font-size:17px}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:transparent;border:1.5px solid var(--line);color:var(--fg)}
+.sm{padding:8px 14px;font-size:14px}
+.result{text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.okmark{font-family:var(--f-display);font-weight:800;font-size:22px;color:var(--ok);background:var(--ok-soft);padding:6px 16px;border-radius:6px}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;text-align:left;font-size:14px;margin-top:8px;width:100%;max-width:380px}
+.meta dt{color:var(--muted)}.meta dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.save{font-size:14px;padding:8px 12px;border-radius:8px;background:var(--brand-soft);width:100%}
+.bad-box{background:var(--danger-soft)!important}
+.code-box{display:flex;flex-direction:column;gap:2px;align-items:center;border:2px dashed var(--brand);border-radius:10px;padding:10px 16px;margin-top:8px}
+.code-box span{font-size:13px;color:var(--muted);font-weight:600}
+.code-box strong{font-family:var(--f-display);font-size:30px;letter-spacing:.08em}
+.msg{font-size:14px;color:var(--muted);min-height:1em;margin:0}
+summary{font-family:var(--f-display);font-weight:700;font-size:19px;cursor:pointer;min-height:32px}
+.note{font-size:14px;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.n{white-space:nowrap}
+.x{background:transparent;border:1px solid var(--line);color:var(--muted);padding:4px 10px;min-height:32px;font-size:13px}
+h3{font-family:var(--f-display);font-size:18px;margin:16px 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="code">STN · DCH-E&amp;S-PGE · Rev. 05 · Contrato N° 4600031163</div>
+    <h1>Registro de difusión: Plan Local de Emergencias</h1>
+    <p>Registra tu asistencia a la difusión del plan con tus datos y tu firma.</p>
+  </header>
+
+  <section id="stepForm" class="card">
+    <h2>Tus datos</h2>
+    <form id="form" novalidate>
+      <div class="grid">
+        <label class="f">Nombre completo<input type="text" id="fNombre" autocomplete="name"></label>
+        <label class="f">RUT <span class="h">Ej.: 12.345.678-5</span><input type="text" id="fRut" autocomplete="off"></label>
+        <label class="f">Cargo<input type="text" id="fCargo"></label>
+        <label class="f">Empresa<input type="text" id="fEmpresa" value="STN S.A."></label>
+        <label class="f">Relator<input type="text" id="fRelator"></label>
+        <label class="f">Lugar / faena<input type="text" id="fLugar"></label>
+      </div>
+      <h3>Contenidos difundidos</h3>
+      <ul class="cont" id="contList"></ul>
+      <label class="check"><input type="checkbox" id="fDecl"><span>Declaro haber recibido la difusión del Plan Local de Emergencias DCH-E&amp;S-PGE, Rev. 05, de STN S.A., haber comprendido su contenido y comprometerme a cumplirlo.</span></label>
+      <div class="sig"><canvas id="sigW"></canvas><div class="ph">Firma del trabajador (dibuja con el dedo)</div></div>
+      <div class="row"><button class="ghost sm" type="button" id="clrW">Borrar firma</button></div>
+      <p class="err" id="fErr"></p>
+      <button class="primary" type="submit">Registrar asistencia</button>
+    </form>
+  </section>
+
+  <section id="stepDone" class="card result" hidden></section>
+
+  <details class="card" id="prev">
+    <summary>Para Prevención de Riesgos: validar asistencia</summary>
+    <p class="note">Ingresa el código de cada trabajador; se comprueba aquí mismo, sin conexión ni cuentas. Con la lista completa, firma y descarga el registro de difusión validado.</p>
+    <form id="vForm" novalidate>
+      <div class="grid">
+        <label class="f">Código del trabajador<input type="text" id="vCode" autocomplete="off" placeholder="XXXX-XXXX-XXXX"></label>
+        <label class="f">Nombre <span class="h">del comprobante</span><input type="text" id="vNombre" autocomplete="off"></label>
+      </div>
+      <div class="row"><button class="ghost" type="submit">Verificar y agregar</button></div>
+      <div class="save" id="vOut" style="margin-top:10px">El código muestra el RUT y la fecha de registro.</div>
+    </form>
+
+    <h3>Asistentes validados (<span id="vCount">0</span>)</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>#</th><th>Nombre</th><th>RUT</th><th>Fecha</th><th>Código</th><th></th></tr></thead>
+      <tbody id="vList"></tbody>
+    </table></div>
+    <p class="note" id="vEmpty">Aún no hay códigos agregados.</p>
+
+    <h3>Datos de la difusión y validador</h3>
+    <div class="grid">
+      <label class="f">Fecha de la difusión<input type="date" id="aFecha"></label>
+      <label class="f">Lugar / faena<input type="text" id="aLugar"></label>
+      <label class="f">Relator<input type="text" id="aRelator"></label>
+      <label class="f">Nombre del validador<input type="text" id="aNombre"></label>
+      <label class="f">Cargo del validador<input type="text" id="aCargo" value="Asesor en Prevención de Riesgos STN"></label>
+    </div>
+    <div class="sig"><canvas id="sigV"></canvas><div class="ph">Firma Prevención de Riesgos</div></div>
+    <div class="row"><button class="ghost sm" type="button" id="clrV">Borrar firma</button><button class="ghost sm" type="button" id="vClear">Vaciar lista</button></div>
+    <p class="err" id="aErr"></p>
+    <button class="primary" type="button" id="btnActa">Descargar registro de difusión validado (PDF)</button>
+    <p class="msg" id="aMsg" aria-live="polite"></p>
+  </details>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const DOC = {cod:"DCH-E&S-PGE", rev:"05", contrato:"4600031163"};
+const CONT = [
+  "Niveles de emergencia 1 a 4 y su activación",
+  "Aviso inmediato a la CeCoE y plan comunicacional",
+  "Emergencias por Riesgos de Fatalidad, eventos naturales y amenazas externas",
+  "Conducta durante la evacuación y en la Zona de Resguardo",
+  "Lugar de Encuentro Escolta (LEE) y mapa de riesgo de incendio",
+  "Directorio telefónico de emergencias"
+];
+const $ = id => document.getElementById(id);
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fDate = d => d.toLocaleString("es-CL",{dateStyle:"short",timeStyle:"short"});
+$("contList").innerHTML = CONT.map(c => `<li>${c}</li>`).join("");
+
+const saved = store.get("stnRD_person", null);
+if (saved) [["fNombre","nombre"],["fRut","rut"],["fCargo","cargo"],["fEmpresa","empresa"]].forEach(([id,k]) => { if (saved[k]) $(id).value = saved[k]; });
+
+// ---------- RUT ----------
+function cleanRut(r){ return String(r).replace(/[^0-9kK]/g,"").toUpperCase(); }
+function dvOf(body){ let s=0,m=2; for (let i=body.length-1;i>=0;i--){ s+=+body[i]*m; m=m===7?2:m+1; } const r=11-(s%11); return r===11?"0":r===10?"K":String(r); }
+function validRut(r){ const c = cleanRut(r); if (c.length < 2) return false; const b = c.slice(0,-1); return /^\d+$/.test(b) && dvOf(b) === c.slice(-1); }
+function fmtRut(r){ const c = cleanRut(r); return c.slice(0,-1).replace(/\B(?=(\d{3})+(?!\d))/g,".") + "-" + c.slice(-1); }
+
+// ---------- Firma ----------
+function pad(canvas){
+  const ctx = canvas.getContext("2d"); const p = {empty:true};
+  const size = () => { if (!p.empty) return; const r = canvas.getBoundingClientRect(); if (!r.width) return; const d = window.devicePixelRatio||1; canvas.width = r.width*d; canvas.height = r.height*d; ctx.setTransform(d,0,0,d,0,0); ctx.lineWidth = 2.3; ctx.lineCap = ctx.lineJoin = "round"; ctx.strokeStyle = ctx.fillStyle = "#0b1a3a"; };
+  p.size = size; size(); window.addEventListener("resize", size);
+  let on = false, last = null;
+  const pos = e => { const r = canvas.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; };
+  canvas.addEventListener("pointerdown", e => { e.preventDefault(); size(); on = true; last = pos(e); try { canvas.setPointerCapture(e.pointerId); } catch (x) {} ctx.beginPath(); ctx.arc(last.x,last.y,1.1,0,7); ctx.fill(); p.empty = false; });
+  canvas.addEventListener("pointermove", e => { if (!on) return; const q = pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(q.x,q.y); ctx.stroke(); last = q; });
+  ["pointerup","pointercancel"].forEach(t => canvas.addEventListener(t, () => on = false));
+  p.clear = () => { ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,canvas.width,canvas.height); ctx.restore(); p.empty = true; size(); };
+  p.image = () => { const o = document.createElement("canvas"); o.width = 540; o.height = 180; const x = o.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0,0,540,180); x.drawImage(canvas,0,0,540,180); return o.toDataURL("image/jpeg",0.85); };
+  return p;
+}
+const sigW = pad($("sigW")), sigV = pad($("sigV"));
+$("clrW").addEventListener("click", () => sigW.clear());
+$("clrV").addEventListener("click", () => sigV.clear());
+$("prev").addEventListener("toggle", () => sigV.size());
+
+// ---------- Código de asistencia (RUT + día, con dígitos de control) ----------
+const SALT = 0x51D2A9n, MASK = 0x3FFFFFFFFFFFn, EPOCH = Date.UTC(2026,0,1);
+const B36 = n => n.toString(36).toUpperCase();
+function chk(n){ let h = 5n; for (const ch of n.toString()) h = (h*41n + BigInt(ch.charCodeAt(0)) + SALT) % 1296n; return h; }
+function dayOf(d){ return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()) - EPOCH)/86400000); }
+function makeCode(rut, date){
+  const n = BigInt(cleanRut(rut).slice(0,-1))*4096n + BigInt(dayOf(date));
+  const s = B36(n ^ MASK).padStart(10,"0") + B36(chk(n)).padStart(2,"0");
+  return s.slice(0,4)+"-"+s.slice(4,8)+"-"+s.slice(8);
+}
+function readCode(code){
+  const s = String(code).toUpperCase().replace(/[^0-9A-Z]/g,"");
+  if (s.length !== 12) return null;
+  let x = 0n; for (const ch of s.slice(0,10)) { const d = parseInt(ch,36); if (isNaN(d)) return null; x = x*36n + BigInt(d); }
+  const n = x ^ MASK;
+  if (B36(chk(n)).padStart(2,"0") !== s.slice(10)) return null;
+  const body = (n / 4096n).toString(); if (body === "0") return null;
+  return {code: s.slice(0,4)+"-"+s.slice(4,8)+"-"+s.slice(8), rut: fmtRut(body + dvOf(body)), fecha: new Date(EPOCH + Number(n % 4096n)*86400000).toLocaleDateString("es-CL",{timeZone:"UTC"})};
+}
+
+// ---------- PDF ----------
+const C = {brand:[75,35,200], ink:[28,27,41], mute:[93,91,114], line:[220,218,231]};
+function head(doc, title, sub){
+  doc.setFillColor(...C.brand); doc.rect(0,0,215.9,4,"F");
+  doc.setFont("helvetica","bold"); doc.setFontSize(9); doc.setTextColor(...C.brand);
+  doc.text(`STN S.A. · ${DOC.cod} · REV. ${DOC.rev} · CONTRATO N° ${DOC.contrato}`, 16, 16);
+  doc.setFontSize(16); doc.setTextColor(...C.ink); doc.text(title, 16, 23);
+  doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(...C.mute); doc.text(sub, 16, 29);
+  return 37;
+}
+function foot(doc, t){ doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(...C.mute); doc.text(t, 16, 272); }
+function download(doc, filename){
+  const url = URL.createObjectURL(doc.output("blob")), a = document.createElement("a");
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+const safeName = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"").slice(0,40);
+
+function buildComprobante(r){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:"mm", format:"letter"});
+  const M = 16, CW = 215.9 - 2*M;
+  let y = head(doc, "Comprobante de asistencia a la difusión", "Plan Local de Emergencias · Emergencia & Siniestralidad");
+  const rows = [["Nombre",r.nombre],["RUT",r.rut],["Cargo",r.cargo],["Empresa",r.empresa],["Relator",r.relator||"—"],["Lugar / faena",r.lugar||"—"],["Fecha",fDate(r.fecha)]];
+  doc.setDrawColor(...C.line); doc.roundedRect(M, y, CW, 55, 2, 2, "S");
+  let yy = y + 8;
+  rows.forEach(([k,v]) => { doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(...C.mute); doc.text(k, M+5, yy); doc.setFont("helvetica","bold"); doc.setTextColor(...C.ink); doc.text(doc.splitTextToSize(String(v), CW-50)[0], M+38, yy); yy += 7; });
+  y += 61;
+  doc.setDrawColor(...C.brand); doc.setLineDashPattern([1.5,1.2],0); doc.roundedRect(M, y, CW, 16, 2, 2, "S"); doc.setLineDashPattern([],0);
+  doc.setFont("helvetica","normal"); doc.setFontSize(8.5); doc.setTextColor(...C.mute);
+  doc.text("CÓDIGO DE ASISTENCIA", M+5, y+6.5); doc.text("Prevención de Riesgos lo valida en la página del registro.", M+5, y+12);
+  doc.setFont("courier","bold"); doc.setFontSize(17); doc.setTextColor(...C.ink); doc.text(r.codigo, M+CW-5, y+10.5, {align:"right"});
+  y += 24;
+  doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(...C.ink); doc.text("Contenidos difundidos", M, y); y += 6;
+  doc.setFont("helvetica","normal"); doc.setFontSize(9.5);
+  CONT.forEach(c => { doc.text("-  " + c, M+2, y); y += 5; });
+  y += 3; doc.setFontSize(9); doc.setTextColor(...C.mute);
+  const decl = doc.splitTextToSize("Declaro haber recibido la difusión del Plan Local de Emergencias DCH-E&S-PGE, Rev. 05, de STN S.A., haber comprendido su contenido y comprometerme a cumplirlo.", CW);
+  doc.text(decl, M, y); y += decl.length*4.4 + 6;
+  const bw = (CW - 8)/2, x2 = M+bw+8;
+  doc.setDrawColor(...C.line); doc.roundedRect(M, y, bw, 42, 2, 2, "S"); doc.roundedRect(x2, y, bw, 42, 2, 2, "S");
+  try { doc.addImage(r.firma, "JPEG", M+4, y+3, bw-8, (bw-8)/3); } catch (e) {}
+  doc.setDrawColor(...C.mute); doc.line(M+6, y+32, M+bw-6, y+32);
+  doc.setFont("helvetica","normal"); doc.setFontSize(8.5); doc.text("Firma del trabajador", M+bw/2, y+37, {align:"center"});
+  doc.setFont("helvetica","bold"); doc.setFontSize(9); doc.setTextColor(...C.brand); doc.text("VALIDACIÓN PREVENCIÓN DE RIESGOS", x2+4, y+7);
+  doc.setFont("helvetica","normal"); doc.setFontSize(8.5); doc.setTextColor(...C.mute);
+  doc.text("Nombre:", x2+4, y+15); doc.line(x2+18, y+15.5, x2+bw-4, y+15.5);
+  doc.text("Fecha:", x2+4, y+23); doc.line(x2+18, y+23.5, x2+bw-4, y+23.5);
+  doc.line(x2+6, y+32, x2+bw-6, y+32); doc.text("Firma", x2+bw/2, y+37, {align:"center"});
+  foot(doc, "Plan Local de Emergencias · Registro de difusión · Documento generado por el participante");
+  return doc;
+}
+
+// ---------- Registrar ----------
+let lastRec = null;
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  ["fNombre","fRut","fCargo"].forEach(id => $(id).classList.remove("bad"));
+  let msg = "";
+  if (v("fNombre").split(/\s+/).length < 2){ $("fNombre").classList.add("bad"); msg = "Escribe tu nombre y apellido."; }
+  else if (!validRut(v("fRut"))){ $("fRut").classList.add("bad"); msg = "El RUT no es válido. Revisa el número y el dígito verificador."; }
+  else if (!v("fCargo")){ $("fCargo").classList.add("bad"); msg = "Escribe tu cargo."; }
+  else if (!$("fDecl").checked) msg = "Marca la declaración para continuar.";
+  else if (sigW.empty) msg = "Firma en el recuadro para registrar tu asistencia.";
+  $("fErr").textContent = msg;
+  if (msg) return;
+  const fecha = new Date();
+  const r = {nombre:v("fNombre"), rut:fmtRut(v("fRut")), cargo:v("fCargo"), empresa:v("fEmpresa")||"STN S.A.", relator:v("fRelator"), lugar:v("fLugar"), fecha, firma:sigW.image()};
+  r.codigo = makeCode(r.rut, fecha);
+  lastRec = r;
+  store.set("stnRD_person", {nombre:r.nombre, rut:r.rut, cargo:r.cargo, empresa:r.empresa});
+  const d = $("stepDone");
+  d.innerHTML = `<div class="okmark">ASISTENCIA REGISTRADA</div>
+    <dl class="meta"><dt>Nombre</dt><dd>${esc(r.nombre)}</dd><dt>RUT</dt><dd>${esc(r.rut)}</dd><dt>Cargo</dt><dd>${esc(r.cargo)}</dd><dt>Fecha</dt><dd>${esc(fDate(fecha))}</dd></dl>
+    <div class="code-box"><span>Código de asistencia</span><strong>${esc(r.codigo)}</strong></div>
+    <button class="primary" id="btnPdf" type="button" style="margin-top:10px">Descargar comprobante (PDF)</button>
+    <p class="msg" id="pdfMsg" aria-live="polite"></p>
+    <p class="note">Entrega el código o el PDF a Prevención de Riesgos para validar tu asistencia.</p>
+    <button class="ghost" id="btnNew" type="button">Registrar a otra persona</button>`;
+  $("stepForm").hidden = true; d.hidden = false; window.scrollTo({top:0});
+  $("btnPdf").addEventListener("click", () => {
+    if (!window.jspdf){ $("pdfMsg").textContent = "No se pudo preparar el PDF. Muestra esta pantalla a Prevención de Riesgos."; return; }
+    try { download(buildComprobante(lastRec), `Registro_Difusion_${safeName(lastRec.nombre)||"participante"}_${cleanRut(lastRec.rut)}.pdf`); $("pdfMsg").textContent = "PDF descargado. Revisa tus descargas."; }
+    catch (e){ $("pdfMsg").textContent = "No se pudo generar el PDF. Muestra esta pantalla a Prevención de Riesgos."; }
+  });
+  $("btnNew").addEventListener("click", () => {
+    ["fNombre","fRut","fCargo"].forEach(id => $(id).value = ""); $("fDecl").checked = false;
+    d.hidden = true; $("stepForm").hidden = false; sigW.clear(); window.scrollTo({top:0});
+  });
+});
+
+// ---------- Panel Prevención de Riesgos ----------
+let vList = store.get("stnRD_vlist", []);
+const vSave = () => store.set("stnRD_vlist", vList);
+function drawList(){
+  $("vCount").textContent = vList.length; $("vEmpty").hidden = vList.length > 0;
+  $("vList").innerHTML = vList.map((r,i) => `<tr><td class="n">${i+1}</td><td>${esc(r.nombre)||"—"}</td><td class="n">${esc(r.rut)}</td><td class="n">${esc(r.fecha)}</td><td class="n">${esc(r.code)}</td><td><button class="x" type="button" data-i="${i}">Quitar</button></td></tr>`).join("");
+}
+$("vList").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (!b) return; vList.splice(+b.dataset.i,1); vSave(); drawList(); });
+let armed = false;
+$("vClear").addEventListener("click", () => {
+  if (!vList.length) return;
+  if (!armed){ armed = true; $("vClear").textContent = "Toca otra vez para vaciar"; setTimeout(() => { armed = false; $("vClear").textContent = "Vaciar lista"; }, 4000); return; }
+  armed = false; $("vClear").textContent = "Vaciar lista"; vList = []; vSave(); drawList();
+});
+$("vForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const out = $("vOut"), r = readCode($("vCode").value);
+  if (!r){ out.className = "save bad-box"; out.textContent = "Código no válido. Revisa que esté completo y bien escrito."; return; }
+  const dup = vList.some(x => x.rut === r.rut && x.fecha === r.fecha);
+  out.className = "save";
+  out.textContent = `Código válido · RUT ${r.rut} · registrado el ${r.fecha}` + (dup ? " · ya estaba en la lista" : " · agregado a la lista");
+  if (!dup){ vList.push({...r, nombre: $("vNombre").value.trim()}); vSave(); drawList(); }
+  $("vCode").value = ""; $("vNombre").value = ""; $("vCode").focus();
+});
+drawList();
+const aSaved = store.get("stnRD_validador", {});
+if (aSaved.nombre) $("aNombre").value = aSaved.nombre;
+if (aSaved.cargo) $("aCargo").value = aSaved.cargo;
+{ const t = new Date(); $("aFecha").value = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`; }
+
+function buildActa(a){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:"mm", format:"letter"});
+  const W = 215.9, M = 16, CW = W - 2*M;
+  const FOOT = "Plan Local de Emergencias · Registro de difusión validado por Prevención de Riesgos";
+  let y = head(doc, "Registro de difusión: Plan Local de Emergencias", "Servicios Generales de Mantenimiento y Construcción de Instalaciones Eléctricas Industriales, Área de Servicios DCH");
+  const info = [["Fecha", a.fecha], ["Lugar / faena", a.lugar || "—"], ["Relator", a.relator || "—"], ["Asistentes", String(vList.length)]];
+  doc.setFontSize(9.5);
+  info.forEach(([k,v], i) => { const x = M + (i%2)*(CW/2), yy = y + Math.floor(i/2)*6; doc.setFont("helvetica","normal"); doc.setTextColor(...C.mute); doc.text(k + ":", x, yy); doc.setFont("helvetica","bold"); doc.setTextColor(...C.ink); doc.text(doc.splitTextToSize(v, CW/2-30)[0], x+26, yy); });
+  y += 14;
+  doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.setTextColor(...C.mute);
+  const cl = doc.splitTextToSize("Contenidos: " + CONT.join("; ") + ".", CW); doc.text(cl, M, y); y += cl.length*4.3 + 4;
+  const cols = [["#",10],["Nombre",72],["RUT",32],["Fecha registro",30],["Código",CW-144]];
+  const th = () => { doc.setFillColor(236,231,255); doc.rect(M, y-4.5, CW, 7, "F"); doc.setFont("helvetica","bold"); doc.setFontSize(8.5); doc.setTextColor(...C.ink); let x = M+1.5; cols.forEach(([t,w]) => { doc.text(t, x, y); x += w; }); y += 6; };
+  th();
+  vList.forEach((r,i) => {
+    if (y > 200){ foot(doc, FOOT); doc.addPage(); y = 20; th(); }
+    const vals = [String(i+1), r.nombre || "—", r.rut, r.fecha, r.code];
+    doc.setFont("helvetica","normal"); doc.setFontSize(8.5); doc.setTextColor(...C.ink);
+    let x = M+1.5; vals.forEach((v,j) => { doc.text(doc.splitTextToSize(String(v), cols[j][1]-2)[0], x, y); x += cols[j][1]; });
+    doc.setDrawColor(...C.line); doc.line(M, y+2, M+CW, y+2); y += 6.5;
+  });
+  if (y > 212){ foot(doc, FOOT); doc.addPage(); y = 20; }
+  y += 6;
+  doc.setDrawColor(...C.ink); doc.rect(M+20, y, CW-40, 50);
+  doc.setFillColor(...C.brand); doc.rect(M+20, y, CW-40, 8, "F");
+  doc.setFont("helvetica","bold"); doc.setFontSize(10); doc.setTextColor(255,255,255);
+  doc.text("Revisión y Validación · Prevención de Riesgos", W/2, y+5.5, {align:"center"});
+  doc.setFontSize(9.5); doc.setTextColor(...C.ink);
+  doc.setFont("helvetica","normal"); doc.text("Nombre:", M+24, y+15); doc.setFont("helvetica","bold"); doc.text(a.nombre, M+42, y+15);
+  doc.setFont("helvetica","normal"); doc.text("Cargo:", M+24, y+22); doc.setFont("helvetica","bold"); doc.text(a.cargo, M+42, y+22);
+  doc.setFont("helvetica","normal"); doc.text("Fecha:", M+24, y+29); doc.setFont("helvetica","bold"); doc.text(fDate(new Date()), M+42, y+29);
+  doc.setFont("helvetica","normal"); doc.text("Firma:", M+24, y+40);
+  try { doc.addImage(a.firma, "JPEG", M+42, y+31, 54, 18); } catch (e) {}
+  foot(doc, FOOT);
+  return doc;
+}
+$("btnActa").addEventListener("click", () => {
+  const err = $("aErr"), msg = $("aMsg"); err.textContent = ""; msg.textContent = "";
+  const v = id => $(id).value.trim();
+  if (!vList.length){ err.textContent = "Agrega al menos un código de asistencia."; return; }
+  if (!v("aNombre") || !v("aCargo")){ err.textContent = "Completa nombre y cargo del validador."; return; }
+  if (sigV.empty){ err.textContent = "Falta la firma de Prevención de Riesgos."; return; }
+  if (!window.jspdf){ err.textContent = "No se pudo cargar el generador de PDF. Revisa la conexión y recarga."; return; }
+  store.set("stnRD_validador", {nombre:v("aNombre"), cargo:v("aCargo")});
+  const f = v("aFecha"), m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f);
+  const a = {fecha: m ? `${m[3]}-${m[2]}-${m[1]}` : "—", lugar:v("aLugar"), relator:v("aRelator"), nombre:v("aNombre"), cargo:v("aCargo"), firma: sigV.image()};
+  try { download(buildActa(a), `Registro_Difusion_Validado_${f || "sin_fecha"}.pdf`); msg.textContent = "PDF descargado. Revisa tus descargas."; }
+  catch (e){ msg.textContent = "No se pudo generar el PDF."; }
+});
+}
+</script>
+</body>
+</html>
